@@ -25,4 +25,4 @@ sudo chown -R $USER:$USER database
 docker exec -it database mongosh
 ```
 
-<!-- https://www.mongodb.com/docs/manual/reference/method/db.copyDatabase/ -->
+<!-- https://www.mongodb.com/docs/database-tools/mongodump/#std-label-mongodump-example-copy-clone-database -->
