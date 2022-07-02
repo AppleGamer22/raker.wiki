@@ -25,4 +25,18 @@ sudo chown -R $USER:$USER database
 docker exec -it database mongosh
 ```
 
-<!-- https://www.mongodb.com/docs/database-tools/mongodump/#std-label-mongodump-example-copy-clone-database -->
+# Backing-up
+For further information, please refer to the [MongoDB Database Tools Documentation](https://www.mongodb.com/docs/database-tools/mongodump/).
+
+* A JSON archive for each MongoDB collection:
+
+```
+mongoexport --db rake -c histories --out histories.json
+mongoexport --db rake -c users --out users.json
+```
+
+* A binary archive for the entire database:
+
+```
+mongodump --archive="rake-db" --db=rake
+```
