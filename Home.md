@@ -1,3 +1,26 @@
+## Docker Compose
+The `URI` environment variable shown below is suitable for when the [database is also managed by `docker-compose`](https://github.com/AppleGamer22/rake/wiki/Database#docker-compose-yaml). For any other scenario, the URI should be changed accordingly.
+
+```yaml
+version: "3"
+services:
+  rake:
+    container_name: rake
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      SECRET: a secret
+      URI: mongodb://database:27017
+      DATABASE: rake
+    ports:
+      - 4100:4100
+    volumes:
+      - /mnt/storage:/rake/storage
+    depends_on:
+      - database
+```
+
 ## Usage Responsibilities
 * You should use this software with responsibility and with accordance to [Instagram's terms of use](https://help.instagram.com/581066165581870):
 > * **You can't attempt to create accounts or access or collect information in unauthorized ways.**
