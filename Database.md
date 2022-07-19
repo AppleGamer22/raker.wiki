@@ -1,4 +1,4 @@
-# `docker compose` YAML
+# Docker Compose YAML
 The following `docker-compose.yml` configuration configuration will create a MongoDB container that syncs the data to the host's `database` folder and is accessible via TCP port 27017.
 
 ```yml
