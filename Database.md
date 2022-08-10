@@ -26,17 +26,17 @@ docker exec -it database mongosh
 ```
 
 # Backing-up
-For further information, please refer to the [MongoDB Database Tools Documentation](https://www.mongodb.com/docs/database-tools/mongodump/).
-
-* A JSON archive for each MongoDB collection:
+For further information, please refer to the [`mongoexport` documentation](https://www.mongodb.com/docs/database-tools/mongoexport/).
 
 ```
 mongoexport --db raker -c histories --out histories.json
 mongoexport --db raker -c users --out users.json
 ```
 
-* A binary archive for the entire database:
+# Restoring
+For further information, please refer to the [`mongoimport` documentation](https://www.mongodb.com/docs/database-tools/mongoimport/).
 
 ```
-mongodump --archive="raker-db" --db=raker
+mongoimport --db raker -c histories --file histories.json
+mongoimport --db raker -c users --file users.json
 ```
