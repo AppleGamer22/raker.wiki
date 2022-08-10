@@ -31,12 +31,12 @@ For further information, please refer to the [MongoDB Database Tools Documentati
 * A JSON archive for each MongoDB collection:
 
 ```
-mongoexport --db rake -c histories --out histories.json
-mongoexport --db rake -c users --out users.json
+mongoexport --db raker -c histories --out histories.json
+mongoexport --db raker -c users --out users.json
 ```
 
 * A binary archive for the entire database:
 
 ```
-mongodump --archive="rake-db" --db=rake
+mongodump --archive="raker-db" --db=raker
 ```
