@@ -1,22 +1,22 @@
 ## Docker Compose
-The `URI` environment variable shown below is suitable for when the [database is also managed by `docker-compose`](https://github.com/AppleGamer22/rake/wiki/Database#docker-compose-yaml). For any other scenario, the URI should be changed accordingly.
+The `URI` environment variable shown below is suitable for when the [database is also managed by `docker-compose`](https://github.com/AppleGamer22/raker/wiki/Database#docker-compose-yaml). For any other scenario, the URI should be changed accordingly.
 
 ```yaml
 version: "3"
 services:
-  rake:
-    container_name: rake
+  raker:
+    container_name: raker
     build:
       context: .
       dockerfile: Dockerfile
     environment:
       SECRET: a secret
       URI: mongodb://database:27017
-      DATABASE: rake
+      DATABASE: raker
     ports:
       - 4100:4100
     volumes:
-      - /mnt/storage:/rake/storage
+      - /mnt/storage:/raker/storage
     depends_on:
       - database
 ```
