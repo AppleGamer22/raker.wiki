@@ -13,7 +13,7 @@ done
 ## `zsh`
 1. Edit `~/.zshrc` such that `FPATH="$(brew --prefix)/share/zsh/site-functions:${FPATH}"` is called before `autoload -Uz compinit; compinit`
     ```sh
-    FPATH="$(brew --prefix)/share/zsh/site-functions:${FPATH}
+    FPATH="$(brew --prefix)/share/zsh/site-functions:$(brew --prefix)/share/zsh-completions:${FPATH}"
     autoload -Uz compinit; compinit
     ```
 1. In my case, the following configuration worked the best, since other tools (such as [`vagrant`](https://github.com/hashicorp/vagrant)) keep the completions in other places:
