@@ -6,9 +6,7 @@ version: "3"
 services:
   raker:
     container_name: raker
-    build:
-      context: .
-      dockerfile: Dockerfile
+    build: .
     environment:
       SECRET: a secret
       URI: mongodb://database:27017
