@@ -2,15 +2,19 @@
 The following `docker-compose.yml` configuration configuration will create a MongoDB container that syncs the data to the host's `database` folder and is accessible via TCP port 27017.
 
 ```yml
-version: "3"
-services:
-  database:
-    container_name: database
-    image: mongo:5.0.8
-    volumes:
-      - ./database/:/data/db
+postgres:
+    container_name: postgres
+    image: postgres:18.3-alpine
+    user: "1000"
     ports:
-      - 27017:27017
+      - 5432:5432
+    volumes:
+      - /mnt/hdd1/.raker/postgres:/var/lib/postgresql
+      - /etc/passwd:/etc/passwd:ro
+    environment:
+      POSTGRES_DB: raker
+      POSTGRES_USER: ${USER}
+      POSTGRES_INITDB_ARGS: --data-checksums
 ```
 
 * If `docker compose up -d database` refuses to start due the `database` directory permissions, it may be the case that the directory ownership was changed on the guest. I managed to get around by running the following command:
